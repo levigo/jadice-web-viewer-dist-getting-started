@@ -13,8 +13,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <jadice-license.version>0.18.2</jadice-license.version>
 
-        <jwv-backend.version>0.5.0</jwv-backend.version>
-        <jwt.version>6.59.7</jwt.version>
+        <jwv-backend.version>0.7.19</jwv-backend.version>
+        <jwt.version>6.64.5</jwt.version>
         <p8.version>5.5.4.0</p8.version>
 
         <maven-clean-plugin.version>3.4.1</maven-clean-plugin.version>
@@ -127,7 +127,7 @@
                             <goal>repackage</goal>
                         </goals>
                         <configuration>
-                            <!-- due to other main classes in the dependencies, we must explicitely
+                            <!-- due to other main classes in the dependencies, we must explicitly
                                 specify the spring boot application class here -->
                             <mainClass>com.levigo.jadice.webviewer.gs.JadiceWebViewerApplicationGS</mainClass>
                         </configuration>
