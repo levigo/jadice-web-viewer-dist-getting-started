@@ -25,7 +25,7 @@
     "@angular/platform-browser": "^19.2.11",
     "@angular/platform-browser-dynamic": "^19.2.11",
     "@angular/router": "^19.2.11",
-    "@levigo/jadice-web-viewer": "0.7.19",
+    "@levigo/jadice-web-viewer": "19.7.16",
     "@levigo/jadice-common-components": "^1.16.131",
     "@levigo/webtoolkit-ng-client": "^6.64.5",
     "@ngx-translate/core": "^16.0.4",
