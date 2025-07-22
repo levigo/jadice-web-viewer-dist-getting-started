@@ -5,9 +5,11 @@
   "author": "levigo solutions gmbh",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "bundle-lang-files": "node merge-json.js",
+    "start": "npm run bundle-lang-files && ng serve",
+    "build": "npm run bundle-lang-files && ng build",
+    "build-prod": "npm run bundle-lang-files && ng build --configuration production",
+    "watch": "npm run bundle-lang-files && ng build --watch --configuration development",
     "test": "echo \"No tests configured yet.\""
   },
   "publishConfig": {
@@ -25,8 +27,8 @@
     "@angular/platform-browser": "^19.2.11",
     "@angular/platform-browser-dynamic": "^19.2.11",
     "@angular/router": "^19.2.11",
-    "@levigo/jadice-web-viewer": "19.7.16",
     "@levigo/jadice-common-components": "^1.16.131",
+    "@levigo/jadice-web-viewer": "19.7.16",
     "@levigo/webtoolkit-ng-client": "^6.64.5",
     "@ngx-translate/core": "^16.0.4",
     "ngx-scrollbar": "^18.0.0",
@@ -39,6 +41,7 @@
     "@angular/cli": "^19.2.12",
     "@angular/compiler-cli": "^19.2.11",
     "@types/node": "^22.15.3",
+    "json-merge-patch": "^1.0.2",
     "typescript": "~5.7.3"
   }
 }
