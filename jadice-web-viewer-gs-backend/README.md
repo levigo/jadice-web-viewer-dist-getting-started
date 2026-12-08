@@ -15,17 +15,18 @@ The `JadiceWebViewerApplicationGS` class serves as the entry point for the Sprin
 - Configures component scanning for required packages
 - Enables configuration properties
 
-### 2. Application Configuration
+### 2. Annotation Handling
 
-The `JadiceWebViewerApplicationGSConfig` class handles the post-initialization setup:
+The backend offers two save handlers. A client selects one of them by its id when it saves annotations. Neither handler can be picked automatically by a client that sends no id: both build their target from the stream id of the save request, which such a client leaves empty.
 
-- Registers the `SaveJadiceAnnotationsHandler` for saving annotations
-- Configures supported redaction types ("Mask" and "TextMask")
-- Sets up the annotation saving mechanism
+| Handler id | Origin | Configuration prefix |
+| --- | --- | --- |
+| `SaveJadiceAnnotationsHandler` | Hand-written in this project, as an example of a custom handler | `annotation.save` |
+| `HttpSaveJadiceAnnotationsHandler` | Ships with the jadice web toolkit | `webtoolkit.annotation.save.http` |
 
-### 3. Annotation Handling
+Both are configured in `application.yml` to store annotations on the test server of this project (`http://localhost:3000`).
 
-The `SaveJadiceAnnotationsHandler` class is responsible for saving document annotations:
+The `SaveJadiceAnnotationsHandler` class shows how to write a save handler of your own:
 
 - Implements the `SaveAnnotationsHandler` interface
 - Converts annotations to binary format
@@ -33,37 +34,34 @@ The `SaveJadiceAnnotationsHandler` class is responsible for saving document anno
 - Supports both Bearer token and Basic authentication methods
 - Handles HTTP response validation and error reporting
 
-### 4. Annotation Configuration
+The jadice web toolkit registers every Spring bean that implements `SaveAnnotationsHandler` automatically. The handler id is the simple class name of the bean.
 
-The `AnnotationSaveConfiguration` class defines properties for the annotation saving functionality:
+### 3. Annotation Configuration
+
+The `AnnotationSaveConfiguration` class defines properties for the hand-written `SaveJadiceAnnotationsHandler`:
 
 - Base URL for the annotation server
 - Connection and request timeouts
 - Authentication configuration (username/password or token)
 
-### 5. Annotation Image Provider
+### 4. Features provided by the jadice web viewer backend libraries
 
-The `AnnoImageProvider` class implements the `AnnotationImageProvider` interface:
+This project depends on the library of the jadice web viewer backend (`jadice-web-viewer-dist-backend`, classifier `lib`), which brings `jadice-web-viewer-dist-libs` with it. These libraries provide the following features, so this project does not implement them itself:
 
-- Provides annotation-related images by ID
-- Supports specific annotation images like signatures and QR codes
-- Loads resources from the classpath
+- **Annotation images**: the images of image annotations, such as signatures and QR codes. To serve your own images, set `jadice.webviewer.customization.annotation-images-path`.
+- **Redaction types**: the annotation types `Mask` and `TextMask` are used for redaction on export. This is fixed and cannot be configured.
+- **CORS**: a CORS filter for all paths, configured with the properties below.
 
-### 6. CORS Configuration
+| Property | Default |
+| --- | --- |
+| `webtoolkit.client.allowedOrigins` | All origins |
+| `webtoolkit.client.allowedMethods` | `GET`, `HEAD`, `POST` |
+| `webtoolkit.client.allowedHeaders` | All headers |
+| `webtoolkit.client.exposedHeaders` | None |
+| `webtoolkit.client.allowCredentials` | `false` |
+| `webtoolkit.client.maxAge` | 1800 seconds |
 
-The application includes comprehensive CORS (Cross-Origin Resource Sharing) support:
-
-- `CorsProperties` class defines configurable CORS settings:
-    - Allowed origin patterns (default: all origins)
-    - Allowed HTTP methods and headers
-    - Exposed headers
-    - Credentials support
-    - Preflight cache duration
-
-- `CorsConfig` class creates and registers the CORS filter:
-    - Applies CORS settings from the properties
-    - Sets up the filter for all application paths
-    - Assigns the highest priority to ensure it runs first
+Earlier versions of this project had a CORS filter of their own, configured under `cors.*`. Those properties are no longer read. Compared to that filter, origins are now exact values: wildcard patterns such as `http://*.example.com` are not supported, and credentials are not allowed unless you set `webtoolkit.client.allowCredentials`.
 
 ## Configuration Examples
 
@@ -73,7 +71,9 @@ The application can be configured via `application.yml`.
 
 - Authentication is configurable for annotation saving
 - Supports both Basic Authentication and Bearer Token methods
-- Includes CORS settings to control cross-origin access
+- CORS allows all origins by default. Restrict `webtoolkit.client.allowedOrigins` to the origins of your frontends for anything other than local development.
+- The backend does not authenticate its callers: the auto-configuration of Spring Security is switched off in `application.yml`.
+- `application.yml` binds the server and the management port to all network interfaces (`0.0.0.0`) and exposes all management endpoints on port 8000. For local development, set `server.address` and `management.server.address` to `127.0.0.1`. For any other use, protect the server and restrict `management.endpoints.web.exposure.include`.
 
 ## System Requirements
 

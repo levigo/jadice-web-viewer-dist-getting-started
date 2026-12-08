@@ -38,10 +38,29 @@ import java.time.Duration;
 public class SaveJadiceAnnotationsHandler implements SaveAnnotationsHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(SaveJadiceAnnotationsHandler.class);
 
-    private AnnotationSaveConfiguration annotationSaveConfiguration;
+    private final AnnotationSaveConfiguration annotationSaveConfiguration;
+
+    public SaveJadiceAnnotationsHandler(final AnnotationSaveConfiguration annotationSaveConfiguration) {
+        this.annotationSaveConfiguration = annotationSaveConfiguration;
+    }
+
+    /**
+     * This handler builds the target URL from the stream id of the save request. A client must
+     * therefore name the handler explicitly and pass a stream id; the handler cannot be picked
+     * automatically, because an automatic save sends an empty stream id.
+     *
+     * @return {@code false}
+     */
+    @Override
+    public boolean isAutoSelectable() {
+        return false;
+    }
 
     @Override
     public SaveAnnotationsResponseDTO run(final Document document, final SaveAnnotationsRequestDTO dto) throws IOException, JadiceException {
+        if (dto.getSaveStreamId() == null || dto.getSaveStreamId().isBlank()) {
+            throw new IOException("Cannot save annotations: the save request does not contain a saveStreamId");
+        }
         try {
             // Write annotation to ByteArrayOutputStream
             final ByteArrayOutputStream annotationData = new ByteArrayOutputStream();
@@ -132,9 +151,5 @@ public class SaveJadiceAnnotationsHandler implements SaveAnnotationsHandler {
                 });
             }
         }
-    }
-
-    public void setAnnotationSaveConfiguration(AnnotationSaveConfiguration annotationSaveConfiguration) {
-        this.annotationSaveConfiguration = annotationSaveConfiguration;
     }
 }

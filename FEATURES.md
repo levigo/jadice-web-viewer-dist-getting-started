@@ -85,13 +85,26 @@ The application features a dedicated "Save" menu entry to persist annotations to
 4. Server processes and stores the annotations to the test backend
 5. Confirmation is displayed to the user (currently as window.alert)
 
-This is realized by implementing the SaveAnnotationsHandler interface, which you can see in the code which is then registed in the application configuration class via:
+This is realized by implementing the SaveAnnotationsHandler interface, which you can see in the code. The handler is a Spring bean, and the jadice web toolkit registers every bean that implements this interface automatically. The handler id is the simple class name of the bean:
 ```
-final SaveJadiceAnnotationsHandler saveJadiceAnnotationsHandler = new SaveJadiceAnnotationsHandler();
-saveJadiceAnnotationsHandler.setAnnotationSaveConfiguration(annotationSaveConfiguration);
-saveAnnotationsHandlerHashMap.put("SaveJadiceAnnotationsHandler", saveJadiceAnnotationsHandler);
-serverConfiguration.setSaveAnnotationHandlers(saveAnnotationsHandlerHashMap);
+@Component
+public class SaveJadiceAnnotationsHandler implements SaveAnnotationsHandler {
+
+    public SaveJadiceAnnotationsHandler(final AnnotationSaveConfiguration annotationSaveConfiguration) {
+        this.annotationSaveConfiguration = annotationSaveConfiguration;
+    }
+
+    @Override
+    public boolean isAutoSelectable() {
+        return false;
+    }
+    ...
+}
 ```
+
+The handler builds its target URL from the stream id, so it returns `false` from `isAutoSelectable()`: a client has to name it explicitly and pass a stream id.
+
+The backend also enables `HttpSaveJadiceAnnotationsHandler`, the save handler that ships with the jadice web toolkit. It is configured under `webtoolkit.annotation.save.http` in `application.yml` and needs no code.
 
 On the client side the action can then be called like this as seen in the app.component.ts file of the frontend.
 ```

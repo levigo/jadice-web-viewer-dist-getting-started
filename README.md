@@ -88,8 +88,9 @@ The Angular application can be configured through:
 ### Backend Components
 
 - `JadiceWebViewerApplicationGS`: Main application entry point
-- `SaveJadiceAnnotationsHandler`: Handles saving annotations to a remote server
-- `CorsConfig`: Configures cross-origin resource sharing
+- `SaveJadiceAnnotationsHandler`: Hand-written example handler that saves annotations to a remote server
+- `HttpSaveJadiceAnnotationsHandler`: Save handler that ships with the jadice web toolkit, enabled in `application.yml`
+- CORS, annotation images and redaction types come from the libraries of the jadice web viewer backend; see the backend README for what can be configured
 
 ### Frontend Components
 

@@ -9,14 +9,14 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <jadice-license.version>0.18.2</jadice-license.version>
+        <!-- Compile level of the jadice web viewer backend library this project builds on. -->
+        <maven.compiler.release>17</maven.compiler.release>
 
-        <jwv-backend.version>0.7.19</jwv-backend.version>
-        <jwt.version>6.64.5</jwt.version>
+        <jwv-backend.version>1.5.3</jwv-backend.version>
+        <jwt.version>7.29.1</jwt.version>
         <p8.version>5.5.4.0</p8.version>
 
+        <spring-boot-maven-plugin.version>4.2.0</spring-boot-maven-plugin.version>
         <maven-clean-plugin.version>3.4.1</maven-clean-plugin.version>
     </properties>
 
@@ -25,11 +25,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>jcl-over-slf4j</artifactId>
-            <version>2.0.17</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
@@ -94,11 +89,6 @@
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
-            <dependency>
-                <groupId>com.jadice.license</groupId>
-                <artifactId>jadice-license-handler</artifactId>
-                <version>${jadice-license.version}</version>
-            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -120,7 +110,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>3.4.5</version>
+                <version>${spring-boot-maven-plugin.version}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -169,10 +159,18 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
+                <version>3.16.0</version>
                 <configuration>
-                    <source>11</source>
-                    <target>11</target>
+                    <release>${maven.compiler.release}</release>
+                    <!-- Name Lombok as annotation processor explicitly: newer JDKs no longer run
+                         annotation processors that are merely found on the classpath. The version
+                         comes from the dependency management (jadice web toolkit BOM). -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
         </plugins>
