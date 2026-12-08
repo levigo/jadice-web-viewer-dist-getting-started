@@ -2,7 +2,7 @@ import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from "@angular/core";
 import {BrowserModule} from "@angular/platform-browser";
 import {AppComponent} from "./app.component";
 import {WebtoolkitModule} from "@levigo/ngx-webtoolkit";
-import {TranslateModule} from "@ngx-translate/core";
+import {provideTranslateService} from "@ngx-translate/core";
 import {MatOptionModule} from "@angular/material/core";
 import {MatDialogModule} from "@angular/material/dialog";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
@@ -15,7 +15,6 @@ import {FeatureService, WebviewerModule} from "@levigo/jadice-web-viewer";
     ],
     imports: [
         BrowserModule,
-        TranslateModule.forRoot(),
         WebtoolkitModule.forRoot(),
         WebviewerModule.forRoot(),
         BrowserAnimationsModule,
@@ -24,6 +23,7 @@ import {FeatureService, WebviewerModule} from "@levigo/jadice-web-viewer";
         RouterModule.forRoot([]),
     ],
     providers: [
+        provideTranslateService(),
         FeatureService
     ],
     bootstrap: [AppComponent],

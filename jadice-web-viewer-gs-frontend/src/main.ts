@@ -1,5 +1,5 @@
-import {enableProdMode} from "@angular/core";
-import {platformBrowserDynamic} from "@angular/platform-browser-dynamic";
+import {enableProdMode, provideZoneChangeDetection} from "@angular/core";
+import {platformBrowser} from "@angular/platform-browser";
 import {AppModule} from "./root/app.module";
 import {environment} from "./environments/environment";
 import {preloadPrecursor} from "@levigo/webtoolkit-ng-client";
@@ -20,6 +20,6 @@ const serverURL = environment.production ? backendServerUrl : window.location.or
 (window as any).jwvServer = serverURL;
 
 preloadPrecursor({serverURL}).then(() => {
-    platformBrowserDynamic().bootstrapModule(AppModule)
+    platformBrowser().bootstrapModule(AppModule, {applicationProviders: [provideZoneChangeDetection()]})
         .catch(err => console.error(err));
 });

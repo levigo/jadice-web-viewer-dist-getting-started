@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from "@angular/core";
 import {
     DefaultActionGroups,
     DefaultActions,
@@ -46,6 +46,7 @@ import {TRANSLATE_ACTION_GROUP} from "@levigo/webtoolkit-ng-client/dist/defaults
     selector: "app-root",
     templateUrl: "./app.component.html",
     styleUrls: ["./app.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {

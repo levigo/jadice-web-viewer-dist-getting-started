@@ -34,7 +34,7 @@ Together, these components create a complete document viewing solution with feat
 ### Prerequisites
 
 - Java 21
-- Node.js 20+ and npm
+- Node.js 22.22.3 or later in the 22 line, 24.15 or later in the 24 line, or 26 and later (required by Angular 22), and npm
   - Needs to be configured for our private repositories @see: https://levigo.github.io/jadice-webtoolkit-documentation/ng-client/getting-started/
 - Angular CLI
 
