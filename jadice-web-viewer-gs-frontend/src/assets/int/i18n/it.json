@@ -44,6 +44,14 @@
         "toggleThumbnails": "Attiva/disattiva miniature",
         "compareView": {
             "open": "Apri visualizzazione comparativa"
+        },
+        "saveAnnotations": "Salva annotazioni",
+        "saveAnnotationsSuccess": "Annotazioni salvate",
+        "theme": {
+            "select": "Seleziona tema",
+            "light": "Modalità chiara",
+            "dark": "Modalità scura",
+            "adaptive-mode": "Modalità automatica"
         }
     },
     "ngxWebtoolkit": {

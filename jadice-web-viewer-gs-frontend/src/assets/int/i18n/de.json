@@ -44,6 +44,14 @@
         "toggleThumbnails": "Vorschau ein-/ausblenden",
         "compareView": {
             "open": "Vergleichsansicht öffnen"
+        },
+        "saveAnnotations": "Annotationen speichern",
+        "saveAnnotationsSuccess": "Annotationen gespeichert",
+        "theme": {
+            "select": "Theme wählen",
+            "light": "Heller Modus",
+            "dark": "Dunkler Modus",
+            "adaptive-mode": "Automatischer Modus"
         }
     },
     "ngxWebtoolkit": {

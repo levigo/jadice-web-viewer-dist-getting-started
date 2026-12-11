@@ -44,6 +44,14 @@
         "toggleThumbnails": "Toggle thumbnails",
         "compareView": {
             "open": "Open comparison view"
+        },
+        "saveAnnotations": "Save annotations",
+        "saveAnnotationsSuccess": "Annotations saved",
+        "theme": {
+            "select": "Select theme",
+            "light": "Light mode",
+            "dark": "Dark mode",
+            "adaptive-mode": "Automatic mode"
         }
     },
     "ngxWebtoolkit": {

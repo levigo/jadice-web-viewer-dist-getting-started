@@ -41,9 +41,17 @@
     "actions": {
         "openFile": "Open new document",
         "accessibleMode": "Simple reading mode",
-        "toggleThumbnails": "Toggle thumbnails",
+        "toggleThumbnails": "Afficher ou masquer les miniatures",
         "compareView": {
             "open": "Ouvrir la vue de comparison"
+        },
+        "saveAnnotations": "Enregistrer les annotations",
+        "saveAnnotationsSuccess": "Annotations enregistrées",
+        "theme": {
+            "select": "Choisir le thème",
+            "light": "Mode clair",
+            "dark": "Mode sombre",
+            "adaptive-mode": "Mode automatique"
         }
     },
     "ngxWebtoolkit": {
